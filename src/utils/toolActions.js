@@ -44,8 +44,11 @@ export async function runTool(id, input, options = {}) {
       }
       return `HEX：#${full.toUpperCase()}\nRGB：rgb(${r}, ${g}, ${b})\nHSL：hsl(${Math.round((h + 360) % 360)}, ${Math.round(s * 100)}%, ${Math.round(l * 100)}%)`
     }
-    case 'jav-code-extract':
-      const codes = extractJavCodes(value, '\\n').split('\\n').filter(Boolean)\n      const result = options.sort === 'code' ? sortJavCodes(codes) : codes\n      return result.join(String(options.separator ?? ' '))
+    case 'jav-code-extract': {
+      const codes = extractJavCodes(value, '\n').split('\n').filter(Boolean)
+      const result = options.sort === 'code' ? sortJavCodes(codes) : codes
+      return result.join(String(options.separator ?? ' '))
+    }
     case 'magnet': {
       const prefix = 'magnet:?xt=urn:btih:'
       return value.split(/\r?\n/).map(line => line.trim()).filter(Boolean)

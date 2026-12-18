@@ -12,7 +12,11 @@ const tool=computed(()=>tools.find(t=>t.id===props.id))
 const input=ref(''), output=ref(''), error=ref(''), copied=ref(false), busy=ref(false)
 const mode=ref('format'), pattern=ref(''), flags=ref('g')
 const separatorMode=ref('space'), customSeparator=ref(''), sortMode=ref('source')
-const sortOptions=[\n  {value:'source',label:'保持原始顺序'},\n  {value:'code',label:'按番号排序'},\n]\nconst separatorOptions=[
+const sortOptions=[
+  {value:'source',label:'保持原始顺序'},
+  {value:'code',label:'按番号排序'},
+]
+const separatorOptions=[
   {value:'space',label:'空格（默认）'},
   {value:'newline',label:'换行'},
   {value:'comma-en',label:'英文逗号（,）'},
@@ -51,7 +55,8 @@ function clear(){input.value='';output.value='';error.value=''}
       <div class="workspace-toolbar"><Tabs v-if="modeOptions.length" v-model="mode" :tabs="modeTabs" aria-label="处理模式"/><span v-else class="workspace-label">输入与设置</span><Button variant="ghost" size="sm" @click="clear"><RotateCcw :size="14"/> 清空</Button></div>
       <div v-if="tool.id==='regex'" class="regex-options"><Input v-model="pattern" label="正则表达式" placeholder="例如：\d+"/><Input v-model="flags" label="Flags" placeholder="g"/></div>
       <div v-if="tool.id==='jav-code-extract'" class="regex-options separator-options">
-        <Select v-model="sortMode" label="结果排序" :options="sortOptions"/>\n        <Select v-model="separatorMode" label="结果连接符" :options="separatorOptions"/>
+        <Select v-model="sortMode" label="结果排序" :options="sortOptions"/>
+        <Select v-model="separatorMode" label="结果连接符" :options="separatorOptions"/>
         <Input v-if="separatorMode==='custom'" v-model="customSeparator" label="自定义连接符" placeholder="例如： | "/>
       </div>
       <div class="editor-grid"><section class="editor-pane"><div class="pane-heading"><span>输入</span><span>{{input.length}} 字符</span></div><textarea v-model="input" :placeholder="placeholder" aria-label="待处理文本" spellcheck="false"></textarea></section><section class="editor-pane output-pane"><div class="pane-heading"><span>结果</span><Button variant="ghost" size="sm" :disabled="!output" @click="copy"><Check v-if="copied" :size="14"/><Copy v-else :size="14"/>{{copied?'已复制':'复制结果'}}</Button></div><pre v-if="output" aria-label="处理结果" aria-live="polite">{{output}}</pre><EmptyState v-else title="等待处理结果" description="处理结果将在这里显示"/></section></div>
