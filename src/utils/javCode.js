@@ -33,3 +33,18 @@ export function extractJavCodes(input, separator = ' ') {
   }
   return matches.join(String(separator ?? ' '))
 }
+
+/**
+ * Sort extracted identifiers by their prefix, then by the numeric identifier.
+ * Stable sorting preserves source order when both parts are identical.
+ */
+export function sortJavCodes(codes) {
+  return [...codes].sort((left, right) => {
+    const leftMatch = left.match(/^(.+)-(\\d+)(.*)$/)
+    const rightMatch = right.match(/^(.+)-(\\d+)(.*)$/)
+    if (!leftMatch || !rightMatch) return left.localeCompare(right)
+    const prefixOrder = leftMatch[1].localeCompare(rightMatch[1], 'en', { sensitivity: 'base', numeric: true })
+    if (prefixOrder) return prefixOrder
+    return Number(leftMatch[2]) - Number(rightMatch[2])
+  })
+}
