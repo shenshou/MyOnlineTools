@@ -40,7 +40,7 @@ async function execute(){
   try {
     const separators={space:' ',newline:'\n','comma-en':', ','comma-zh':'，','semicolon-en':'; '}
     const separator=separatorMode.value==='custom'?customSeparator.value:separators[separatorMode.value]
-    output.value=await runTool(props.id,input.value,{mode:mode.value,pattern:pattern.value,flags:flags.value,separator})
+    output.value=await runTool(props.id,input.value,{mode:mode.value,pattern:pattern.value,flags:flags.value,separator,sort:sortMode.value})
   } catch(e){output.value='';error.value=e.message||'处理失败，请检查输入内容'}
   finally{busy.value=false}
 }
