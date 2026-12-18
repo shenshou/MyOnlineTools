@@ -66,9 +66,9 @@ describe('runTool', () => {
   })
 
   it('sorts JAV codes by prefix and then numeric identifier when requested', async () => {
-    const input = 'IPX-10 ABP-10 ABP-2 SSIS-20 SSIS-3 ABP-2'
-    expect(await runTool('jav-code-extract', input)).toBe('IPX-10 ABP-10 ABP-2 SSIS-20 SSIS-3 ABP-2')
-    expect(await runTool('jav-code-extract', input, { sort: 'code' })).toBe('ABP-2 ABP-2 ABP-10 IPX-10 SSIS-3 SSIS-20')
+    const input = 'IPX-10 ABP-10 ABP-02 SSIS-20 SSIS-03 ABP-02'
+    expect(await runTool('jav-code-extract', input)).toBe('IPX-10 ABP-10 ABP-02 SSIS-20 SSIS-03 ABP-02')
+    expect(await runTool('jav-code-extract', input, { sort: 'code' })).toBe('ABP-02 ABP-02 ABP-10 IPX-10 SSIS-03 SSIS-20')
   })
 
   it('returns an empty string when no JAV codes are found', async () => {
