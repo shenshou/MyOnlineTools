@@ -40,8 +40,8 @@ export function extractJavCodes(input, separator = ' ') {
  */
 export function sortJavCodes(codes) {
   return [...codes].sort((left, right) => {
-    const leftMatch = left.match(/^(.+)-(\\d+)(.*)$/)
-    const rightMatch = right.match(/^(.+)-(\\d+)(.*)$/)
+    const leftMatch = left.match(/^(.+)-(\d+)(.*)$/)
+    const rightMatch = right.match(/^(.+)-(\d+)(.*)$/)
     if (!leftMatch || !rightMatch) return left.localeCompare(right)
     const prefixOrder = leftMatch[1].localeCompare(rightMatch[1], 'en', { sensitivity: 'base', numeric: true })
     if (prefixOrder) return prefixOrder
